@@ -1,15 +1,41 @@
 <p align="center">
-  <img src="./assets/mapper_logo.png" alt="Mapper logo" width="500" />
+  <img src="./assets/mapper_logo.png" alt="Mapper logo" width="400" />
 </p>
 
-# Mapper Frontend
+# Mapper: Geospatial Accessibility Visualization
 
-A full-stack geospatial tile viewer and dataset pipeline for exploring aggregated H3/parquet-based map data. The project includes:
+Interactive web map that shows how accessible places are across Germany: for every location, how well you can reach hospitals, pharmacies, schools, cafés and 40+ other categories on foot, by bike, by car or by public transport.
 
-- A FastAPI backend that exposes dataset metadata and tile-generation jobs
-- A public frontend map UI built with Vue and MapLibre
-- An admin frontend for dataset management and tile generation
-- A data processing pipeline that converts parquet result files into PMTiles for fast map rendering
+Built as an interdisciplinary project at TUM (Chair of Automotive Technology), alongside my master's thesis on a tabular foundation model for the same data.
+
+<p align="center">
+  <img src="./docs/demo.gif" alt="Mapper demo" width="800" />
+</p>
+
+## Highlights
+- **40 million H3 cells** (resolution 10) with **900+ features** each, rendered smoothly at every zoom level
+- **Tile pipeline:** converts Parquet results into PMTiles vector tiles, so the browser only loads what is visible
+- **Explore by category and mode:** 40+ place categories × 9 travel modes (walk, bike, drive, transit, combinations)
+- **Compare view:** two maps side by side, e.g. the same category by car vs. by public transport
+- **Color palettes and dark mode** for different ways to read the data
+- **Admin dashboard:** trigger tile builds per dataset and monitor background jobs
+
+## Tech stack
+| Part | Technologies |
+|---|---|
+| Frontend | Vue 3, Pinia, MapLibre GL, PMTiles, Tailwind CSS, Vite |
+| Backend | Python, FastAPI, background job manager |
+| Data | Parquet, Uber H3, PMTiles / vector tiles |
+| Deployment | Docker Compose |
+
+## Architecture
+```
+Parquet results  ──▶  FastAPI tile builder  ──▶  PMTiles  ──▶  Vue + MapLibre frontend
+                        ▲
+                Admin dashboard (build jobs, status)
+```
+
+# Getting started
 
 ## Project structure
 
@@ -163,4 +189,3 @@ curl http://localhost:8000/health
 
 - The backend expects datasets to already exist in `/mnt/data/results`.
 - Tile generation can take time; monitor jobs through the admin endpoints.
-- The root README is intentionally focused on setup and operating the project rather than implementation details.
